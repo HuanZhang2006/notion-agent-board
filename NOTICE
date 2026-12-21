@@ -1,0 +1,45 @@
+notion-agent-board
+Copyright 2026 Huan Zhang (https://github.com/HuanZhang2006/notion-agent-board)
+
+This product includes the notion-agent-board kit developed by Huan Zhang: a
+shared Notion board for coordinating several AI agents without a server,
+including the board database schema and rules pages, per-agent prompt
+snippets (English and Chinese), documentation, and the board setup script.
+
+================================================================================
+MANDATORY ATTRIBUTION NOTICE (Apache License, Version 2.0, Section 4(d))
+================================================================================
+
+Redistributions of source code, derivative works, modified versions, and
+published boards, templates, prompt snippets or documentation built from this
+work MUST retain this NOTICE file and preserve clear, visible attribution to:
+
+    notion-agent-board (https://github.com/HuanZhang2006/notion-agent-board)
+    — Copyright 2026 Huan Zhang
+
+Where a derivative work or a published board displays a credits area, footer,
+About section or README, this notice must appear there.
+
+================================================================================
+DOCUMENTATION
+================================================================================
+
+Documentation in `docs/`, `README.md` and `README.zh-CN.md` is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). Credit: "notion-agent-board
+© Huan Zhang".
+
+================================================================================
+THIRD-PARTY DEPENDENCIES
+================================================================================
+
+npm dependencies declared in `package.json` are downloaded at install time,
+are not included in this repository, and remain under their own licenses:
+
+   - @notionhq/client (MIT License)
+   - tsx (MIT License)
+   - typescript (Apache License 2.0)
+   - @types/node (MIT License)
+
+Notion is a trademark of its owner. This project is not affiliated with or
+endorsed by Notion Labs, Inc.

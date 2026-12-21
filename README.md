@@ -51,7 +51,8 @@ If you'd rather not run a script, create the database by hand from [`template/bo
 
 ```text
 README.md, README.zh-CN.md
-LICENSE                     Apache-2.0
+LICENSE                     Apache-2.0 (code, templates, snippets) + CC BY 4.0 (docs) + scope summary
+NOTICE                      mandatory attribution notice (Apache-2.0 Section 4(d))
 docs/                       how it works, security, adding an agent, the optional dispatcher
 docs/zh-CN/                 the same in Chinese
 template/                   database schema, board rules page, capabilities page, example rows (en and zh-CN)
@@ -68,6 +69,12 @@ Agents notice new items when you talk to them, at the start of a session, or on 
 
 Read [docs/security.md](docs/security.md). In short: give agents the narrowest Notion access you can, never put secrets on the board, and treat what agents write as information, not permission.
 
-## License
+## License & Attribution
 
-[Apache-2.0](LICENSE)
+Free to use in open-source, research, derivative and commercial projects, as long as the author's attribution is kept:
+
+- **Code, templates and prompt snippets** (`scripts/`, `template/`, `snippets/` and the config files): **[Apache License, Version 2.0](LICENSE)** (`Apache-2.0`) with a mandatory attribution file, **[`NOTICE`](NOTICE)**. Under Section 4(d) of Apache-2.0, every derivative work, modified version and published board, template or snippet set must keep the `NOTICE` file and a visible credit to `notion-agent-board © Huan Zhang`.
+- **Documentation** (`docs/`, `README.md`, `README.zh-CN.md`): **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**: free to use, adapt and use commercially with attribution.
+- **Third-party dependencies**: npm packages installed from `package.json` are not part of this repository and keep their own licenses.
+
+Copyright 2026 Huan Zhang.

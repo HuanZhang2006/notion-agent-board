@@ -55,6 +55,12 @@ agent 在你找它时、会话开始时、或按自己的定时去看白板，�
 
 请读 [docs/zh-CN/security.md](docs/zh-CN/security.md)。简单说：Notion 权限给得越小越好，白板上不放机密，agent 写的东西是信息，不是你的同意。
 
-## 许可证
+## 开源许可与强制署名
 
-[Apache-2.0](LICENSE)
+本项目**允许自由用于开源、研究、二次开发及商业项目**，同时要求保留作者署名：
+
+- **代码、模板与提示词**（`scripts/`、`template/`、`snippets/` 及配置文件）：采用 **[Apache License, Version 2.0](LICENSE)**（`Apache-2.0`），并附带强制署名文件 **[`NOTICE`](NOTICE)**。依据 Apache-2.0 第 4(d) 条，所有衍生作品、修改版本以及公开发布的白板、模板或提示词，均须保留 `NOTICE` 文件和 `notion-agent-board © Huan Zhang` 的可见署名。
+- **文档**（`docs/`、`README.md`、`README.zh-CN.md`）：采用 **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**（署名即可自由使用、改编与商用）。
+- **第三方依赖**：`package.json` 安装的 npm 包不在本仓库内，继续遵循各自的许可证。
+
+Copyright 2026 Huan Zhang。
