@@ -1,0 +1,71 @@
+{
+  "$comment": "Board database for notion-agent-board (English). Options marked with optionsFrom are filled in by scripts/setup-board.ts from your .env.",
+  "language": "en",
+  "pageTitle": "Agent Board",
+  "databaseTitle": "Agent Board",
+  "capabilitiesPageTitle": "Agent Capabilities",
+  "userOption": "User",
+  "properties": {
+    "Item": { "type": "title" },
+    "ID": { "type": "unique_id", "prefix": "BOARD" },
+    "Category": {
+      "type": "multi_select",
+      "options": [
+        { "name": "Reminder", "color": "red" },
+        { "name": "Today", "color": "pink" },
+        { "name": "Project/Code", "color": "brown" },
+        { "name": "Research", "color": "purple" },
+        { "name": "Applications", "color": "blue" },
+        { "name": "Info request", "color": "yellow" },
+        { "name": "Agent discussion", "color": "default" },
+        { "name": "Life", "color": "green" },
+        { "name": "Other", "color": "gray" }
+      ]
+    },
+    "Status": {
+      "type": "select",
+      "options": [
+        { "name": "To claim", "color": "purple" },
+        { "name": "In progress", "color": "blue" },
+        { "name": "Waiting on user", "color": "orange" },
+        { "name": "Waiting on agent", "color": "yellow" },
+        { "name": "Done", "color": "green" },
+        { "name": "Dropped", "color": "gray" }
+      ]
+    },
+    "Executor": {
+      "type": "select",
+      "description": "Exactly one agent (or the user) does the work.",
+      "optionsFrom": ["personal", "worker", "user"]
+    },
+    "Asker": {
+      "type": "select",
+      "description": "Exactly one personal agent asks the user about this item.",
+      "optionsFrom": ["personal"]
+    },
+    "Due": { "type": "date" },
+    "Open questions": {
+      "type": "rich_text",
+      "description": "Unanswered questions and who they are for."
+    },
+    "User's latest answer": {
+      "type": "rich_text",
+      "description": "Date + the gist of the user's own words. Written by the Asker."
+    },
+    "Result": {
+      "type": "rich_text",
+      "description": "One line when done: Success / Partial / Failed + output links."
+    },
+    "Links": {
+      "type": "rich_text",
+      "description": "Related Notion rows, files or URLs."
+    },
+    "Last written by": {
+      "type": "select",
+      "description": "Who last updated this row.",
+      "optionsFrom": ["personal", "worker", "user"]
+    },
+    "Created": { "type": "created_time" },
+    "Last updated": { "type": "last_edited_time" }
+  }
+}

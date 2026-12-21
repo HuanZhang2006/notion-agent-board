@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install
+      - run: npm run typecheck
+      - name: Dry run (en and zh-CN)
+        run: |
+          PERSONAL_AGENTS="Claude app,ChatGPT" WORKER_AGENTS="Codex" npm run setup:dry > /dev/null
+          BOARD_LANG=zh-CN PERSONAL_AGENTS="Muse" WORKER_AGENTS="Codex" npm run setup:dry > /dev/null
+
+      - name: JSON templates parse
+        run: for f in template/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: No Notion links or ids in templates
+        run: |
+          if grep -rEn "notion\.(so|site|com)/[^ )]*[0-9a-f]{32}" --include='*.md' --include='*.json' --include='*.ts' . --exclude-dir=node_modules; then
+            echo "Found a Notion page link with an id. Use {{BOARD_URL}} instead."; exit 1
+          fi
+
+      - name: Forbidden words (optional, set the FORBIDDEN_WORDS secret to a | separated list)
+        env:
+          FORBIDDEN_WORDS: ${{ secrets.FORBIDDEN_WORDS }}
+        run: |
+          if [ -n "$FORBIDDEN_WORDS" ] && grep -rEin "$FORBIDDEN_WORDS" . --exclude-dir=node_modules --exclude-dir=.git; then
+            echo "Found a forbidden word."; exit 1
+          fi

@@ -1,0 +1,63 @@
+{
+  "note": "Fictional example rows for trying the board. Nothing here is real. setup-board.ts adds them only with --with-examples. Agent names are replaced with the first personal and first worker agent you configure.",
+  "en": [
+    {
+      "Item": "Renew library books before Friday",
+      "Category": ["Reminder"],
+      "Status": "To claim",
+      "Executor": "{{PERSONAL_1}}",
+      "Asker": "{{PERSONAL_1}}",
+      "Last written by": "{{PERSONAL_1}}",
+      "log": ["2026-01-12 09:10 ({{TIMEZONE}}) · {{PERSONAL_1}} · The user mentioned two books are due Friday. Added as a reminder."]
+    },
+    {
+      "Item": "Fix the failing date test in the side project repo",
+      "Category": ["Project/Code"],
+      "Status": "In progress",
+      "Executor": "{{WORKER_1}}",
+      "Asker": "{{PERSONAL_1}}",
+      "Last written by": "{{WORKER_1}}",
+      "log": ["2026-01-12 14:00 ({{TIMEZONE}}) · {{WORKER_1}} · Started"]
+    },
+    {
+      "Item": "Which calendar should study blocks go on?",
+      "Category": ["Agent discussion"],
+      "Status": "Waiting on user",
+      "Executor": "{{PERSONAL_1}}",
+      "Asker": "{{PERSONAL_1}}",
+      "Open questions": "Personal or school calendar for study blocks?",
+      "Last written by": "{{PERSONAL_1}}",
+      "log": ["2026-01-13 08:30 ({{TIMEZONE}}) · {{PERSONAL_1}} · Two calendars are connected. Asking the user which one to use."]
+    }
+  ],
+  "zh-CN": [
+    {
+      "事件": "周五前续借图书馆的书",
+      "类别": ["提醒"],
+      "状态": "待领取",
+      "负责执行": "{{PERSONAL_1}}",
+      "负责问用户": "{{PERSONAL_1}}",
+      "写入者": "{{PERSONAL_1}}",
+      "log": ["2026-01-12 09:10 ({{TIMEZONE}}) · {{PERSONAL_1}} · 用户说有两本书周五到期，记成提醒。"]
+    },
+    {
+      "事件": "修好个人项目里失败的日期测试",
+      "类别": ["项目/代码"],
+      "状态": "进行中",
+      "负责执行": "{{WORKER_1}}",
+      "负责问用户": "{{PERSONAL_1}}",
+      "写入者": "{{WORKER_1}}",
+      "log": ["2026-01-12 14:00 ({{TIMEZONE}}) · {{WORKER_1}} · 开工"]
+    },
+    {
+      "事件": "复习时间块放哪个日历？",
+      "类别": ["agent 讨论"],
+      "状态": "等用户答复",
+      "负责执行": "{{PERSONAL_1}}",
+      "负责问用户": "{{PERSONAL_1}}",
+      "未决问题": "复习时间块放个人日历还是学校日历？",
+      "写入者": "{{PERSONAL_1}}",
+      "log": ["2026-01-13 08:30 ({{TIMEZONE}}) · {{PERSONAL_1}} · 连了两个日历，问用户用哪个。"]
+    }
+  ]
+}

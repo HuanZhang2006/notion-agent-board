@@ -1,0 +1,22 @@
+{
+  "name": "notion-agent-board",
+  "version": "0.1.0",
+  "description": "A shared Notion board that lets several AI agents (Claude, ChatGPT, Codex, Gemini and others) coordinate without a server.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "tsx scripts/setup-board.ts",
+    "setup:dry": "tsx scripts/setup-board.ts --dry-run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.35.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$comment": "notion-agent-board 的白板数据库（中文版）。带 optionsFrom 的选项由 scripts/setup-board.ts 按 .env 填入。",
+  "language": "zh-CN",
+  "pageTitle": "Agent 白板",
+  "databaseTitle": "Agent 白板",
+  "capabilitiesPageTitle": "Agent 能力表",
+  "userOption": "用户自己",
+  "writerUserOption": "用户",
+  "properties": {
+    "事件": { "type": "title" },
+    "编号": { "type": "unique_id", "prefix": "BOARD" },
+    "类别": {
+      "type": "multi_select",
+      "options": [
+        { "name": "实习申请", "color": "blue" },
+        { "name": "Research", "color": "purple" },
+        { "name": "学业", "color": "orange" },
+        { "name": "提醒", "color": "red" },
+        { "name": "今日待办", "color": "pink" },
+        { "name": "项目/代码", "color": "brown" },
+        { "name": "生活", "color": "green" },
+        { "name": "信息请求", "color": "yellow" },
+        { "name": "agent 讨论", "color": "default" },
+        { "name": "其他", "color": "gray" }
+      ]
+    },
+    "状态": {
+      "type": "select",
+      "options": [
+        { "name": "待领取", "color": "purple" },
+        { "name": "进行中", "color": "blue" },
+        { "name": "等用户答复", "color": "orange" },
+        { "name": "等其他 agent", "color": "yellow" },
+        { "name": "完成", "color": "green" },
+        { "name": "不做了", "color": "gray" }
+      ]
+    },
+    "负责执行": {
+      "type": "select",
+      "description": "只填一个：哪个 agent 做，或用户自己做。",
+      "optionsFrom": ["personal", "worker", "user"]
+    },
+    "负责问用户": {
+      "type": "select",
+      "description": "只能填一个，只有它去问用户",
+      "optionsFrom": ["personal"]
+    },
+    "截止": { "type": "date" },
+    "未决问题": { "type": "rich_text", "description": "还没答的问题，写明问谁" },
+    "用户最新答复": { "type": "rich_text", "description": "日期 + 用户原话要点，由提问者写" },
+    "结果": { "type": "rich_text", "description": "做完后一句话写结果：成功/部分完成/失败 + 产出链接" },
+    "关联": { "type": "rich_text", "description": "相关的 Notion 行、文件或链接" },
+    "写入者": {
+      "type": "select",
+      "description": "最后一次更新这一行的是谁",
+      "optionsFrom": ["personal", "worker", "writer-user"]
+    },
+    "创建时间": { "type": "created_time" },
+    "最后更新": { "type": "last_edited_time" }
+  }
+}
